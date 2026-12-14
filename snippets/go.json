@@ -1,0 +1,7 @@
+{
+  "Go error check": {
+    "prefix": "iferr",
+    "body": ["if ${1:err} != nil {", "\t$0", "}"],
+    "description": "Check for non-nil error"
+  }
+}
