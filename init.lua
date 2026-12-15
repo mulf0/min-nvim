@@ -90,7 +90,63 @@ require("lazy").setup({
 		lazy = false,
 		priority = 1000,
 		config = function()
+			require("vague").setup({
+				colors = {
+					bg = "#161514",
+					inactiveBg = "#1e1c1a",
+					fg = "#bfb8ae",
+					floatBorder = "#7a7168",
+					line = "#272421",
+					comment = "#756b62",
+					builtin = "#b3bc98",
+					func = "#d5a57e",
+					string = "#a8be93",
+					number = "#d1a377",
+					property = "#bbb0a3",
+					constant = "#bfae95",
+					parameter = "#c4a495",
+					visual = "#37312c",
+					error = "#bc826f",
+					warning = "#dbb984",
+					hint = "#a4b08e",
+					operator = "#a69b8f",
+					keyword = "#cc957b",
+					type = "#d5b886",
+					search = "#4a3d31",
+					plus = "#9fb889",
+					delta = "#dbb984",
+				},
+				on_highlights = function(hl, colors)
+					hl["@lsp.type.property"] = { link = "@property" }
+					hl["@lsp.typemod.function.declaration"] = { link = "@function" }
+
+					hl.FloatBorder = { fg = colors.floatBorder, bg = colors.inactiveBg }
+					hl.PmenuSel = { fg = colors.fg, bg = colors.visual }
+					hl.StatusLineNC = { fg = colors.comment, bg = colors.inactiveBg }
+					hl.CurSearch = { fg = colors.bg, bg = colors.delta }
+					hl.IncSearch = { fg = colors.bg, bg = colors.delta }
+
+					hl.Error = { fg = colors.error, bg = "#2c211e", bold = true }
+					hl.ExtraWhitespace = { bg = "#2c211e" }
+					hl.NeoTreeGitUntracked = { fg = colors.constant, italic = true }
+
+					hl.DiffAdd = { bg = "#24291f" }
+					hl.DiffChange = { bg = "#2d261e" }
+					hl.DiffDelete = { bg = "#2c211e" }
+					hl.DiffText = { bg = "#46392a" }
+				end,
+			})
 			vim.cmd.colorscheme("vague")
+
+			vim.g.terminal_color_4 = "#94a39b"
+			vim.g.terminal_color_6 = "#a4b08e"
+			vim.g.terminal_color_9 = "#ca9380"
+			vim.g.terminal_color_10 = "#b2c79e"
+			vim.g.terminal_color_11 = "#e3c696"
+			vim.g.terminal_color_12 = "#a8b5ae"
+			vim.g.terminal_color_13 = "#cfb3a5"
+			vim.g.terminal_color_14 = "#b3bc98"
+			vim.g.terminal_color_15 = "#c9c2b8"
 		end,
 	},
 	{
@@ -225,24 +281,23 @@ require("lazy").setup({
 			{ "nvim-mini/mini-git", main = "mini.git", opts = {} },
 		},
 		opts = {
-			use_icons = true,
+			use_icons = false,
 			content = {
 				active = function()
 					local statusline = require("mini.statusline")
-					local mode = statusline.section_mode({ trunc_width = 120 })
-					return statusline.combine_groups({
-						{ hl = "StatusLine", strings = { mode } },
-						{
-							hl = "MiniStatuslineDevinfo",
-							strings = {
-								statusline.section_git({ trunc_width = 40 }),
-								statusline.section_diff({ trunc_width = 75 }),
-							},
-						},
-						"%<",
-						{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
-						"%=",
-					})
+					local parts = {
+						"%#StatusLine#" .. statusline.section_mode({ trunc_width = 120 }),
+					}
+					for _, section in ipairs({
+						statusline.section_git({ trunc_width = 40, icon = "git:" }),
+						statusline.section_diff({ trunc_width = 75 }),
+					}) do
+						if section ~= "" then
+							parts[#parts + 1] = "%#MiniStatuslineDevinfo#" .. section
+						end
+					end
+					parts[#parts + 1] = "%<%#MiniStatuslineFilename#%f%m%r"
+					return "%#StatusLine# " .. table.concat(parts, "%#StatusLineNC# // ") .. "%="
 				end,
 				inactive = function()
 					return "%#MiniStatuslineInactive#%f%m%r%="
@@ -370,6 +425,19 @@ require("lazy").setup({
 					},
 				},
 			})
+
+			vim.lsp.config("rust_analyzer", {
+				settings = {
+					["rust-analyzer"] = {
+						cachePriming = { enable = false },
+						lru = { capacity = 64 },
+						numThreads = 4,
+						procMacro = { processes = 1 },
+					},
+				},
+			})
+
+			vim.lsp.enable("rust_analyzer")
 
 			vim.lsp.enable({
 				"rust_analyzer",
