@@ -95,29 +95,35 @@ require("lazy").setup({
 					bg = "#161514",
 					inactiveBg = "#1e1c1a",
 					fg = "#bfb8ae",
-					floatBorder = "#7a7168",
+					floatBorder = "#80766c",
 					line = "#272421",
-					comment = "#756b62",
-					builtin = "#b3bc98",
-					func = "#d5a57e",
-					string = "#a8be93",
-					number = "#d1a377",
-					property = "#bbb0a3",
-					constant = "#bfae95",
-					parameter = "#c4a495",
-					visual = "#37312c",
-					error = "#bc826f",
-					warning = "#dbb984",
-					hint = "#a4b08e",
-					operator = "#a69b8f",
-					keyword = "#cc957b",
-					type = "#d5b886",
+					comment = "#73695f",
+					builtin = "#a6b58b",
+					func = "#c29d95",
+					string = "#b1be87",
+					number = "#d2a274",
+					property = "#bcb09e",
+					constant = "#c4af90",
+					parameter = "#ccb096",
+					visual = "#37312b",
+					error = "#c48278",
+					warning = "#d4b17a",
+					hint = "#b8a47e",
+					operator = "#9b9085",
+					keyword = "#cf9578",
+					type = "#cfb47c",
 					search = "#4a3d31",
-					plus = "#9fb889",
-					delta = "#dbb984",
+					plus = "#9db687",
+					delta = "#d4b17a",
 				},
 				on_highlights = function(hl, colors)
+					hl.Delimiter = { fg = "#a89e93" }
+					hl["@lsp.type.punctuation"] = { fg = "#a89e93" }
 					hl["@lsp.type.property"] = { link = "@property" }
+					hl["@lsp.type.selfKeyword"] = { link = "Keyword" }
+					hl["@lsp.type.selfTypeKeyword"] = { link = "Type" }
+					hl["@function.call"] = { fg = colors.func }
+					hl["@function.method.call"] = { fg = colors.func }
 					hl["@lsp.typemod.function.declaration"] = { link = "@function" }
 
 					hl.FloatBorder = { fg = colors.floatBorder, bg = colors.inactiveBg }
@@ -138,14 +144,13 @@ require("lazy").setup({
 			})
 			vim.cmd.colorscheme("vague")
 
-			vim.g.terminal_color_4 = "#94a39b"
-			vim.g.terminal_color_6 = "#a4b08e"
-			vim.g.terminal_color_9 = "#ca9380"
-			vim.g.terminal_color_10 = "#b2c79e"
-			vim.g.terminal_color_11 = "#e3c696"
-			vim.g.terminal_color_12 = "#a8b5ae"
-			vim.g.terminal_color_13 = "#cfb3a5"
-			vim.g.terminal_color_14 = "#b3bc98"
+			vim.g.terminal_color_5 = "#c29d95"
+			vim.g.terminal_color_9 = "#cf948b"
+			vim.g.terminal_color_10 = "#aec49a"
+			vim.g.terminal_color_11 = "#dec090"
+			vim.g.terminal_color_12 = "#dba990"
+			vim.g.terminal_color_13 = "#cfb0a9"
+			vim.g.terminal_color_14 = "#d1bf9f"
 			vim.g.terminal_color_15 = "#c9c2b8"
 		end,
 	},
@@ -394,7 +399,9 @@ require("lazy").setup({
 					"prettier",
 					"biome",
 					"oxfmt",
+					"oxlint",
 					"ruff",
+					"ty",
 				},
 			})
 

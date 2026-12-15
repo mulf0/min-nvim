@@ -7,3 +7,13 @@ ERR 2026-12-14T14:12:16.530 ?.39       vim_mktempdir:3361: tempdir root has inva
 ERR 2026-12-14T14:16:27.046 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
 ERR 2026-12-14T14:29:45.669 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
 ERR 2026-12-14T17:40:59.913 ?.41       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:30:09.695 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:35:30.812 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:35:43.524 ?.38       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:40:52.479 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:44:14.906 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:54:05.743 ?.40       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T18:57:13.280 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T19:00:52.884 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T20:01:45.336 ?.36       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
+ERR 2026-12-14T20:07:11.003 ?.39       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mulf
